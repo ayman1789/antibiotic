@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Antibiotics Reference Guide - WHO Aligned</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+
+  <!-- ===== Inline CSS (from style.css) ===== -->
+  <style>
+/* Reset and Base Styles */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --primary-black:#0a0a0a;--secondary-black:#1a1a1a;
+  --primary-gold:#d4af37;--secondary-gold:#f4e4bc;--light-gold:#faf3e3;
+  --text-light:#ffffff;--text-dark:#333333;--gray:#666666;--light-gray:#f5f5f5;
+  --success:#4caf50;--warning:#ff9800;--danger:#f44336
+}
+body{font-family:'Poppins',sans-serif;background-color:var(--primary-black);color:var(--text-light);line-height:1.6;overflow-x:hidden}
+.container{max-width:1200px;margin:0 auto;padding:0 20px}
+
+/* Header */
+.header{background:linear-gradient(135deg,var(--primary-black) 0%,var(--secondary-black) 100%);padding:20px 0;box-shadow:0 2px 10px rgba(212,175,55,.3);position:sticky;top:0;z-index:1000}
+.header-content{display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;align-items:center;gap:15px}
+.logo i{font-size:2rem;color:var(--primary-gold);animation:pulse 2s infinite}
+.logo h1{font-size:1.8rem;font-weight:600;background:linear-gradient(90deg,var(--primary-gold),var(--secondary-gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.header-subtitle{color:var(--secondary-gold);font-size:.9rem;font-weight:300}
+
+/* Hero */
+.hero{padding:60px 0;background:linear-gradient(180deg,var(--secondary-black) 0%,var(--primary-black) 100%);border-bottom:2px solid var(--primary-gold)}
+.hero .container{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.hero-content h2{font-size:2.5rem;margin-bottom:20px;color:var(--primary-gold)}
+.hero-content p{font-size:1.1rem;color:var(--secondary-gold);margin-bottom:30px}
+.hero-features{display:flex;flex-direction:column;gap:15px}
+.feature{display:flex;align-items:center;gap:10px;padding:10px;background:rgba(212,175,55,.1);border-radius:8px;border:1px solid rgba(212,175,55,.3);transition:.3s}
+.feature:hover{background:rgba(212,175,55,.2);transform:translateX(10px)}
+.feature i{color:var(--primary-gold);font-size:1.2rem}
+.hero-image img{width:100%;border-radius:15px;box-shadow:0 10px 30px rgba(212,175,55,.2);border:2px solid var(--primary-gold)}
+
+/* Search */
+.search-section{padding:40px 0;background:var(--secondary-black);border-bottom:1px solid rgba(212,175,55,.2)}
+.search-wrapper{display:flex;flex-direction:column;gap:20px}
+.search-box{position:relative;width:100%}
+.search-box i{position:absolute;left:20px;top:50%;transform:translateY(-50%);color:var(--primary-gold);font-size:1.2rem}
+#searchInput{width:100%;padding:15px 20px 15px 50px;background:var(--primary-black);border:2px solid var(--primary-gold);border-radius:50px;color:var(--text-light);font-size:1rem;transition:.3s}
+#searchInput:focus{outline:none;box-shadow:0 0 15px rgba(212,175,55,.4);transform:scale(1.02)}
+#searchInput::placeholder{color:rgba(244,228,188,.5)}
+.filter-buttons{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.filter-btn{padding:10px 20px;background:transparent;border:2px solid var(--primary-gold);color:var(--secondary-gold);border-radius:25px;cursor:pointer;transition:.3s;font-weight:500}
+.filter-btn:hover{background:var(--primary-gold);color:var(--primary-black);transform:translateY(-2px)}
+.filter-btn.active{background:var(--primary-gold);color:var(--primary-black)}
+
+/* AWaRe */
+.aware-section{padding:60px 0;background:linear-gradient(135deg,var(--primary-black) 0%,var(--secondary-black) 100%)}
+.aware-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px}
+.aware-card{padding:30px;border-radius:15px;text-align:center;transition:.3s;border:2px solid transparent}
+.aware-card.access{background:linear-gradient(135deg,rgba(76,175,80,.1),rgba(76,175,80,.05));border-color:#4caf50}
+.aware-card.watch{background:linear-gradient(135deg,rgba(255,152,0,.1),rgba(255,152,0,.05));border-color:#ff9800}
+.aware-card.reserve{background:linear-gradient(135deg,rgba(244,67,54,.1),rgba(244,67,54,.05));border-color:#f44336}
+.aware-card:hover{transform:translateY(-10px);box-shadow:0 10px 30px rgba(212,175,55,.2)}
+.aware-icon{font-size:3rem;margin-bottom:20px}
+.aware-card.access .aware-icon i{color:#4caf50}
+.aware-card.watch .aware-icon i{color:#ff9800}
+.aware-card.reserve .aware-icon i{color:#f44336}
+.aware-card h3{color:var(--primary-gold);margin-bottom:10px;font-size:1.5rem}
+.aware-card p{color:var(--secondary-gold);font-size:.95rem}
+
+/* Grid */
+.antibiotics-section{padding:60px 0;background:var(--primary-black)}
+.antibiotics-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:25px}
+.antibiotic-card{background:linear-gradient(135deg,var(--secondary-black),rgba(26,26,26,.8));border:2px solid rgba(212,175,55,.3);border-radius:15px;padding:25px;cursor:pointer;transition:.3s;position:relative;overflow:hidden}
+.antibiotic-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(135deg,transparent,rgba(212,175,55,.1));opacity:0;transition:.3s}
+.antibiotic-card:hover::before{opacity:1}
+.antibiotic-card:hover{transform:translateY(-5px);box-shadow:0 10px 30px rgba(212,175,55,.3);border-color:var(--primary-gold)}
+.antibiotic-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:15px}
+.antibiotic-name{font-size:1.3rem;color:var(--primary-gold);font-weight:600}
+.aware-badge{padding:5px 10px;border-radius:20px;font-size:.75rem;font-weight:600;text-transform:uppercase}
+.aware-badge.access{background:rgba(76,175,80,.2);color:#4caf50;border:1px solid #4caf50}
+.aware-badge.watch{background:rgba(255,152,0,.2);color:#ff9800;border:1px solid #ff9800}
+.aware-badge.reserve{background:rgba(244,67,54,.2);color:#f44336;border:1px solid #f44336}
+.antibiotic-class{color:var(--secondary-gold);font-size:.9rem;margin-bottom:10px;font-style:italic}
+.antibiotic-info{display:flex;flex-direction:column;gap:10px}
+.info-item{display:flex;align-items:center;gap:10px;color:rgba(244,228,188,.8);font-size:.9rem}
+.info-item i{color:var(--primary-gold);width:20px}
+
+/* Modal */
+.modal{display:none;position:fixed;z-index:2000;left:0;top:0;width:100%;height:100%;background-color:rgba(0,0,0,.8);animation:fadeIn .3s ease}
+.modal-content{background:linear-gradient(135deg,var(--secondary-black),var(--primary-black));margin:50px auto;padding:0;border:2px solid var(--primary-gold);width:90%;max-width:800px;border-radius:15px;max-height:85vh;overflow-y:auto;animation:slideIn .3s ease}
+.close{color:var(--primary-gold);float:right;font-size:2rem;font-weight:bold;padding:10px 20px;cursor:pointer;transition:.3s}
+.close:hover{color:var(--secondary-gold);transform:scale(1.2)}
+.modal-header{background:linear-gradient(135deg,rgba(212,175,55,.2),transparent);padding:30px;border-bottom:2px solid rgba(212,175,55,.3)}
+.modal-header h2{color:var(--primary-gold);font-size:2rem;margin-bottom:10px}
+.modal-body{padding:30px}
+.dosing-section{margin-bottom:30px}
+.dosing-section h3{color:var(--primary-gold);margin-bottom:15px;font-size:1.2rem;border-bottom:1px solid rgba(212,175,55,.3);padding-bottom:10px}
+.dosing-table{width:100%;border-collapse:collapse;margin-top:15px}
+.dosing-table th,.dosing-table td{padding:12px;text-align:left;border-bottom:1px solid rgba(212,175,55,.2)}
+.dosing-table th{background:rgba(212,175,55,.1);color:var(--primary-gold);font-weight:600}
+.dosing-table td{color:var(--secondary-gold)}
+.warning-box{background:rgba(244,67,54,.1);border:2px solid #f44336;border-radius:10px;padding:15px;margin-top:20px}
+.warning-box h4{color:#f44336;margin-bottom:10px}
+.warning-box ul{list-style:none;padding-left:20px}
+.warning-box li{color:rgba(244,228,188,.9);margin-bottom:5px}
+.warning-box li::before{content:"⚠️ ";margin-right:5px}
+
+/* Footer */
+.footer{background:linear-gradient(135deg,var(--secondary-black),var(--primary-black));padding:50px 0 20px;border-top:2px solid var(--primary-gold);margin-top:60px}
+.footer-content{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:30px;margin-bottom:30px}
+.footer-section h4{color:var(--primary-gold);margin-bottom:15px;font-size:1.1rem}
+.footer-section p,.footer-section ul{color:rgba(244,228,188,.8);font-size:.9rem}
+.footer-section ul{list-style:none}
+.footer-section li{margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.footer-section li i{color:var(--primary-gold);font-size:.7rem}
+.footer-bottom{text-align:center;padding-top:20px;border-top:1px solid rgba(212,175,55,.2);color:rgba(244,228,188,.6);font-size:.9rem}
+
+/* Animations */
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.1)}100%{transform:scale(1)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideIn{from{transform:translateY(-50px);opacity:0}to{transform:translateY(0);opacity:1}}
+
+/* Responsive */
+@media (max-width:768px){
+  .hero .container{grid-template-columns:1fr;gap:30px}
+  .hero-content h2{font-size:2rem}
+  .header-content{flex-direction:column;gap:10px}
+  .logo h1{font-size:1.4rem}
+  .filter-buttons{justify-content:flex-start}
+  .antibiotics-grid{grid-template-columns:1fr}
+  .footer-content{grid-template-columns:1fr}
+  .modal-content{width:95%;margin:20px auto}
+}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:var(--primary-black)}
+::-webkit-scrollbar-thumb{background:var(--primary-gold);border-radius:5px}
+::-webkit-scrollbar-thumb:hover{background:var(--secondary-gold)}
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">
+          <i class="fas fa-pills"></i>
+          <h1>Antibiotics Reference Guide</h1>
+        </div>
+        <div class="header-subtitle">WHO-Aligned Comprehensive Report</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h2>Professional Antibiotics Database</h2>
+        <p>Evidence-based dosing guidelines for systemic antibacterial agents</p>
+        <div class="hero-features">
+          <div class="feature"><i class="fas fa-check-circle"></i><span>WHO AWaRe Classification</span></div>
+          <div class="feature"><i class="fas fa-check-circle"></i><span>Adult & Pediatric Dosing</span></div>
+          <div class="feature"><i class="fas fa-check-circle"></i><span>Renal Adjustment Guidelines</span></div>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=600&auto=format&fit=crop&q=80" alt="Medical Pills">
+      </div>
+    </div>
+  </section>
+
+  <!-- Search & Filters -->
+  <section class="search-section">
+    <div class="container">
+      <div class="search-wrapper">
+        <div class="search-box">
+          <i class="fas fa-search"></i>
+          <input type="text" id="searchInput" placeholder="Search antibiotics by name or class...">
+        </div>
+        <div class="filter-buttons">
+          <button class="filter-btn active" data-category="all">All</button>
+          <button class="filter-btn" data-category="penicillins">Penicillins</button>
+          <button class="filter-btn" data-category="cephalosporins">Cephalosporins</button>
+          <button class="filter-btn" data-category="macrolides">Macrolides</button>
+          <button class="filter-btn" data-category="fluoroquinolones">Fluoroquinolones</button>
+          <button class="filter-btn" data-category="aminoglycosides">Aminoglycosides</button>
+          <button class="filter-btn" data-category="others">Others</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AWaRe -->
+  <section class="aware-section">
+    <div class="container">
+      <div class="aware-grid">
+        <div class="aware-card access">
+          <div class="aware-icon"><i class="fas fa-universal-access"></i></div>
+          <h3>Access</h3>
+          <p>First and second choice antibiotics for common infections</p>
+        </div>
+        <div class="aware-card watch">
+          <div class="aware-icon"><i class="fas fa-eye"></i></div>
+          <h3>Watch</h3>
+          <p>Antibiotics with higher resistance potential</p>
+        </div>
+        <div class="aware-card reserve">
+          <div class="aware-icon"><i class="fas fa-lock"></i></div>
+          <h3>Reserve</h3>
+          <p>Last resort antibiotics for multidrug-resistant infections</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Grid -->
+  <section class="antibiotics-section">
+    <div class="container">
+      <div id="antibioticsGrid" class="antibiotics-grid"></div>
+    </div>
+  </section>
+
+  <!-- Modal -->
+  <div id="antibioticModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>About This Guide</h4>
+          <p>Comprehensive antibiotics reference aligned with WHO guidelines. Always consult local protocols and adjust for patient-specific factors.</p>
+        </div>
+        <div class="footer-section">
+          <h4>Important Notes</h4>
+          <ul>
+            <li><i class="fas fa-chevron-right"></i> Adjust doses for renal/hepatic function</li>
+            <li><i class="fas fa-chevron-right"></i> Consider local resistance patterns</li>
+            <li><i class="fas fa-chevron-right"></i> Monitor for adverse reactions</li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>References</h4>
+          <ul>
+            <li><i class="fas fa-chevron-right"></i> WHO AWaRe Classification</li>
+            <li><i class="fas fa-chevron-right"></i> IDSA/ESCMID Guidelines</li>
+            <li><i class="fas fa-chevron-right"></i> National Formularies</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 Antibiotics Reference Guide. For educational and professional use.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== Inline JS: data.js ===== -->
+  <script>
+/* Antibiotics Database */
+const antibioticsData = [
+  {id:1,name:"Amoxicillin",class:"Penicillins",category:"penicillins",awareClass:"access",routes:["PO"],
+   commonDoses:{adult:"500mg-1g q8h or 875mg q12h",pediatric:"25-50mg/kg/day divided q8h",maxDose:"4g/day"},
+   indications:["Community-acquired pneumonia","Acute otitis media","Streptococcal pharyngitis","Skin and soft tissue infections","H. pylori eradication (combination therapy)"],
+   renalAdjustment:"CrCl 10-30: q12h; CrCl <10: q24h",
+   sideEffects:["Diarrhea","Nausea","Rash","Hypersensitivity reactions"],
+   contraindications:["Penicillin allergy","History of severe hypersensitivity"],
+   specialNotes:"Take with food to reduce GI upset. Complete full course even if symptoms improve."},
+  {id:2,name:"Amoxicillin-Clavulanate",class:"Penicillins",category:"penicillins",awareClass:"access",routes:["PO","IV"],
+   commonDoses:{adult:"875/125mg q12h or 500/125mg q8h",pediatric:"25-45mg/kg/day based on amoxicillin component",maxDose:"2g/day of amoxicillin component"},
+   indications:["Acute bacterial sinusitis","Community-acquired pneumonia","Complicated UTI","Animal bites","Diabetic foot infections"],
+   renalAdjustment:"CrCl 10-30: 250-500mg q12h; CrCl <10: 250-500mg q24h",
+   sideEffects:["Diarrhea (more common than amoxicillin alone)","Hepatotoxicity","Rash"],
+   contraindications:["History of cholestatic jaundice with previous use"],
+   specialNotes:"Extended-release formulation available for specific indications."},
+  {id:3,name:"Piperacillin-Tazobactam",class:"Penicillins",category:"penicillins",awareClass:"watch",routes:["IV"],
+   commonDoses:{adult:"4.5g q6h or 3.375g q6h",pediatric:"100mg/kg q8h (based on piperacillin)",maxDose:"18g/day"},
+   indications:["Hospital-acquired pneumonia","Complicated intra-abdominal infections","Febrile neutropenia","Severe diabetic foot infections","Sepsis of unknown origin"],
+   renalAdjustment:"CrCl 20-40: 2.25g q6h; CrCl <20: 2.25g q8h",
+   sideEffects:["Thrombocytopenia","Hypokalemia","Diarrhea","Rash"],
+   contraindications:["Severe penicillin allergy"],
+   specialNotes:"Broad-spectrum coverage including Pseudomonas. Monitor platelets with prolonged use."},
+
+  /* Cephalosporins */
+  {id:4,name:"Cephalexin",class:"Cephalosporins (1st gen)",category:"cephalosporins",awareClass:"access",routes:["PO"],
+   commonDoses:{adult:"250-500mg q6h or 500mg-1g q12h",pediatric:"25-50mg/kg/day divided q6-12h",maxDose:"4g/day"},
+   indications:["Uncomplicated skin and soft tissue infections","Streptococcal pharyngitis","Uncomplicated UTI","Bone and joint infections","Prophylaxis for dental procedures"],
+   renalAdjustment:"CrCl 10-50: q8-12h; CrCl <10: q12-24h",
+   sideEffects:["GI upset","Hypersensitivity reactions","Transient neutropenia"],
+   contraindications:["Cephalosporin allergy"],
+   specialNotes:"Good oral bioavailability. Active against gram-positive cocci."},
+  {id:5,name:"Ceftriaxone",class:"Cephalosporins (3rd gen)",category:"cephalosporins",awareClass:"watch",routes:["IV","IM"],
+   commonDoses:{adult:"1-2g q12-24h",pediatric:"50-100mg/kg/day divided q12-24h",maxDose:"4g/day"},
+   indications:["Meningitis","Gonorrhea","Lyme disease","Typhoid fever","Severe community-acquired pneumonia"],
+   renalAdjustment:"No adjustment needed unless severe hepatic and renal impairment",
+   sideEffects:["Biliary sludging","Hemolytic anemia","Rash","Diarrhea"],
+   contraindications:["Hyperbilirubinemic neonates","Concurrent IV calcium in neonates"],
+   specialNotes:"Long half-life allows once-daily dosing. Do not mix with calcium-containing solutions."},
+  {id:6,name:"Cefepime",class:"Cephalosporins (4th gen)",category:"cephalosporins",awareClass:"watch",routes:["IV","IM"],
+   commonDoses:{adult:"1-2g q8-12h",pediatric:"50mg/kg q8-12h",maxDose:"6g/day"},
+   indications:["Hospital-acquired pneumonia","Febrile neutropenia","Complicated UTI","Pseudomonas infections","Empiric therapy for sepsis"],
+   renalAdjustment:"CrCl 30-60: q12h; CrCl 11-29: q24h; CrCl ≤10: 50% dose q24h",
+   sideEffects:["Neurotoxicity (especially in renal impairment)","Rash","Diarrhea"],
+   contraindications:["Severe cephalosporin allergy"],
+   specialNotes:"Broad-spectrum with anti-Pseudomonas activity. Monitor for neurotoxicity."},
+
+  /* Macrolides */
+  {id:7,name:"Azithromycin",class:"Macrolides",category:"macrolides",awareClass:"watch",routes:["PO","IV"],
+   commonDoses:{adult:"500mg day 1, then 250mg daily x 4 days OR 500mg daily x 3 days",pediatric:"10mg/kg day 1, then 5mg/kg daily x 4 days",maxDose:"500mg/day"},
+   indications:["Community-acquired pneumonia","Chlamydia/gonorrhea","MAC prophylaxis","Pertussis","Traveler's diarrhea"],
+   renalAdjustment:"No adjustment needed",
+   sideEffects:["QT prolongation","GI upset","Hepatotoxicity","Hearing loss"],
+   contraindications:["History of cholestatic jaundice with prior use","QT prolongation"],
+   specialNotes:"Long half-life allows shorter treatment courses. Take on empty stomach."},
+  {id:8,name:"Clarithromycin",class:"Macrolides",category:"macrolides",awareClass:"watch",routes:["PO"],
+   commonDoses:{adult:"250-500mg q12h",pediatric:"7.5mg/kg q12h",maxDose:"1g/day"},
+   indications:["H. pylori eradication","MAC infections","Community-acquired pneumonia","Acute bacterial sinusitis","Pharyngitis"],
+   renalAdjustment:"CrCl <30: 50% dose reduction",
+   sideEffects:["Metallic taste","QT prolongation","GI upset","Drug interactions"],
+   contraindications:["Concurrent use with statins metabolized by CYP3A4"],
+   specialNotes:"Strong CYP3A4 inhibitor. Many drug interactions."},
+
+  /* Fluoroquinolones */
+  {id:9,name:"Ciprofloxacin",class:"Fluoroquinolones",category:"fluoroquinolones",awareClass:"watch",routes:["PO","IV"],
+   commonDoses:{adult:"250-750mg q12h PO or 400mg q8-12h IV",pediatric:"10-20mg/kg q12h (restricted use)",maxDose:"1.5g/day PO, 1.2g/day IV"},
+   indications:["Complicated UTI/pyelonephritis","Bacterial gastroenteritis","Osteomyelitis (gram-negative)","Anthrax","Plague"],
+   renalAdjustment:"CrCl 30-50: q12h; CrCl 5-29: q18h",
+   sideEffects:["Tendon rupture","QT prolongation","Peripheral neuropathy","CNS effects"],
+   contraindications:["Myasthenia gravis","Children (except specific indications)"],
+   specialNotes:"Black box warning for tendinitis/rupture. Avoid with dairy products."},
+  {id:10,name:"Levofloxacin",class:"Fluoroquinolones",category:"fluoroquinolones",awareClass:"watch",routes:["PO","IV"],
+   commonDoses:{adult:"250-750mg q24h",pediatric:"8-10mg/kg q12-24h (restricted use)",maxDose:"750mg/day"},
+   indications:["Community-acquired pneumonia","Acute bacterial sinusitis","Complicated UTI","Acute bacterial prostatitis","Skin and soft tissue infections"],
+   renalAdjustment:"CrCl 20-49: 750mg q48h; CrCl 10-19: 500mg q48h",
+   sideEffects:["Tendon rupture","QT prolongation","Hypoglycemia","Photosensitivity"],
+   contraindications:["History of tendon disorders related to quinolones"],
+   specialNotes:"Once-daily dosing. Enhanced gram-positive coverage vs ciprofloxacin."},
+
+  /* Aminoglycosides */
+  {id:11,name:"Gentamicin",class:"Aminoglycosides",category:"aminoglycosides",awareClass:"access",routes:["IV","IM"],
+   commonDoses:{adult:"5-7mg/kg q24h or 1.7mg/kg q8h",pediatric:"2.5mg/kg q8h",maxDose:"Monitor levels"},
+   indications:["Gram-negative sepsis","Endocarditis (synergy)","Complicated UTI","Hospital-acquired pneumonia","Peritonitis"],
+   renalAdjustment:"Dose based on levels and CrCl",
+   sideEffects:["Nephrotoxicity","Ototoxicity","Neuromuscular blockade"],
+   contraindications:["Myasthenia gravis","Concurrent nephrotoxic drugs"],
+   specialNotes:"Monitor peak and trough levels. Once-daily dosing preferred when appropriate."},
+  {id:12,name:"Amikacin",class:"Aminoglycosides",category:"aminoglycosides",awareClass:"access",routes:["IV","IM"],
+   commonDoses:{adult:"15-20mg/kg q24h or 7.5mg/kg q12h",pediatric:"15-22.5mg/kg/day divided q8h",maxDose:"1.5g/day"},
+   indications:["MDR gram-negative infections","Mycobacterial infections","Nocardia infections","Severe hospital-acquired infections"],
+   renalAdjustment:"Adjust based on CrCl and drug levels",
+   sideEffects:["Nephrotoxicity","Ototoxicity","Neuromuscular blockade"],
+   contraindications:["Severe renal impairment without dose adjustment"],
+   specialNotes:"Reserved for resistant organisms. Monitor renal function and hearing."},
+
+  /* Others */
+  {id:13,name:"Vancomycin",class:"Glycopeptides",category:"others",awareClass:"watch",routes:["IV","PO"],
+   commonDoses:{adult:"15-20mg/kg q8-12h IV; 125mg q6h PO for C. diff",pediatric:"15mg/kg q6h",maxDose:"Monitor levels"},
+   indications:["MRSA infections","Severe gram-positive infections","C. difficile colitis (PO)","Endocarditis","CNS infections"],
+   renalAdjustment:"Adjust based on CrCl and trough levels",
+   sideEffects:["Red man syndrome","Nephrotoxicity","Ototoxicity"],
+   contraindications:["Previous severe reaction"],
+   specialNotes:"Monitor trough levels. Slow infusion to prevent red man syndrome."},
+  {id:14,name:"Metronidazole",class:"Nitroimidazoles",category:"others",awareClass:"access",routes:["PO","IV"],
+   commonDoses:{adult:"500mg q8h or 1g q12h",pediatric:"7.5mg/kg q8h",maxDose:"4g/day"},
+   indications:["Anaerobic infections","C. difficile colitis","Bacterial vaginosis","H. pylori eradication","Amebiasis"],
+   renalAdjustment:"No adjustment for renal; reduce dose in severe hepatic impairment",
+   sideEffects:["Metallic taste","Disulfiram-like reaction","Peripheral neuropathy"],
+   contraindications:["First trimester pregnancy","Concurrent disulfiram"],
+   specialNotes:"Avoid alcohol during treatment and 48h after. Excellent anaerobic coverage."},
+  {id:15,name:"Doxycycline",class:"Tetracyclines",category:"others",awareClass:"access",routes:["PO","IV"],
+   commonDoses:{adult:"100mg q12h",pediatric:"2-4mg/kg/day divided q12h (>8 years)",maxDose:"200mg/day"},
+   indications:["Atypical pneumonia","Lyme disease","Malaria prophylaxis","Acne","Chlamydia/gonorrhea"],
+   renalAdjustment:"No adjustment needed",
+   sideEffects:["Photosensitivity","Esophagitis","Tooth discoloration in children"],
+   contraindications:["Pregnancy","Children <8 years (except specific indications)"],
+   specialNotes:"Take with full glass of water. Avoid dairy products and antacids."},
+  {id:16,name:"Linezolid",class:"Oxazolidinones",category:"others",awareClass:"reserve",routes:["PO","IV"],
+   commonDoses:{adult:"600mg q12h",pediatric:"10mg/kg q8h",maxDose:"1200mg/day"},
+   indications:["VRE infections","MRSA pneumonia","Complicated skin infections","MDR tuberculosis"],
+   renalAdjustment:"No adjustment for renal function",
+   sideEffects:["Thrombocytopenia","Serotonin syndrome","Lactic acidosis","Optic neuropathy"],
+   contraindications:["Concurrent MAOIs or SSRIs"],
+   specialNotes:"Monitor platelets weekly. Avoid tyramine-rich foods. Reserve agent."},
+  {id:17,name:"Meropenem",class:"Carbapenems",category:"others",awareClass:"watch",routes:["IV"],
+   commonDoses:{adult:"1g q8h (2g q8h for meningitis)",pediatric:"20mg/kg q8h",maxDose:"6g/day"},
+   indications:["Complicated intra-abdominal infections","Bacterial meningitis","Febrile neutropenia","Hospital-acquired pneumonia","MDR gram-negative infections"],
+   renalAdjustment:"CrCl 26-50: q12h; CrCl 10-25: 50% dose q12h",
+   sideEffects:["Seizures (especially in renal impairment)","Thrombocytosis","Rash"],
+   contraindications:["Anaphylaxis to beta-lactams"],
+   specialNotes:"Broad-spectrum coverage. Reserve for serious infections."},
+  {id:18,name:"Colistin",class:"Polymyxins",category:"others",awareClass:"reserve",routes:["IV","Inhaled"],
+   commonDoses:{adult:"Loading dose 300mg, then 150mg q12h",pediatric:"2.5-5mg/kg/day divided q8-12h",maxDose:"Based on ideal body weight"},
+   indications:["MDR gram-negative infections","Carbapenem-resistant organisms","Last-line therapy"],
+   renalAdjustment:"Complex adjustment based on CrCl",
+   sideEffects:["Nephrotoxicity","Neurotoxicity","Bronchospasm (inhaled)"],
+   contraindications:["Myasthenia gravis"],
+   specialNotes:"Last resort antibiotic. Monitor renal function closely."}
+];
+  </script>
+
+  <!-- ===== Inline JS: main.js ===== -->
+  <script>
+/* Main JavaScript for Antibiotics Reference Guide */
+let currentFilter='all';let searchTerm='';
+document.addEventListener('DOMContentLoaded',function(){initializeApp()});
+function initializeApp(){renderAntibiotics();setupEventListeners();setupModal()}
+function renderAntibiotics(filter='all',search=''){
+  const grid=document.getElementById('antibioticsGrid');grid.innerHTML='';
+  let filteredData=antibioticsData;
+  if(filter!=='all'){filteredData=filteredData.filter(a=>a.category===filter)}
+  if(search){const s=search.toLowerCase();filteredData=filteredData.filter(a=>
+    a.name.toLowerCase().includes(s)||
+    a.class.toLowerCase().includes(s)||
+    a.indications.some(i=>i.toLowerCase().includes(s))
+  )}
+  filteredData.forEach(a=>{const card=createAntibioticCard(a);grid.appendChild(card)});
+  if(filteredData.length===0){
+    grid.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:40px;">
+      <i class="fas fa-search" style="font-size:3rem;color:var(--primary-gold);margin-bottom:20px;"></i>
+      <h3 style="color:var(--primary-gold);">No antibiotics found</h3>
+      <p style="color:var(--secondary-gold);">Try adjusting your search or filter criteria</p>
+    </div>`;
+  }
+}
+function createAntibioticCard(a){
+  const card=document.createElement('div');card.className='antibiotic-card';card.onclick=()=>showAntibioticDetails(a);
+  card.innerHTML=`
+    <div class="antibiotic-header">
+      <h3 class="antibiotic-name">${a.name}</h3>
+      <span class="aware-badge ${a.awareClass}">${a.awareClass}</span>
+    </div>
+    <p class="antibiotic-class">${a.class}</p>
+    <div class="antibiotic-info">
+      <div class="info-item"><i class="fas fa-route"></i><span>Routes: ${a.routes.join(', ')}</span></div>
+      <div class="info-item"><i class="fas fa-pills"></i><span>Adult: ${a.commonDoses.adult}</span></div>
+      <div class="info-item"><i class="fas fa-stethoscope"></i><span>${a.indications.length} indications</span></div>
+    </div>`;
+  return card;
+}
+function setupEventListeners(){
+  const searchInput=document.getElementById('searchInput');
+  searchInput.addEventListener('input',e=>{searchTerm=e.target.value;renderAntibiotics(currentFilter,searchTerm)});
+  const filterButtons=document.querySelectorAll('.filter-btn');
+  filterButtons.forEach(btn=>{
+    btn.addEventListener('click',function(){
+      filterButtons.forEach(b=>b.classList.remove('active'));this.classList.add('active');
+      currentFilter=this.dataset.category;renderAntibiotics(currentFilter,searchTerm);
+    });
+  });
+}
+function setupModal(){
+  const modal=document.getElementById('antibioticModal');
+  const closeBtn=document.querySelector('.close');
+  closeBtn.onclick=function(){modal.style.display='none'}
+  window.onclick=function(e){if(e.target==modal){modal.style.display='none'}}
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.style.display==='block'){modal.style.display='none'}})
+}
+function showAntibioticDetails(a){
+  const modal=document.getElementById('antibioticModal');
+  const modalContent=document.getElementById('modalContent');
+  modalContent.innerHTML=`
+    <div class="modal-header">
+      <h2>${a.name}</h2>
+      <p style="color:var(--secondary-gold);font-size:1.1rem;margin-top:5px;">
+        ${a.class} • <span class="aware-badge ${a.awareClass}">${a.awareClass.toUpperCase()}</span>
+      </p>
+    </div>
+    <div class="modal-body">
+      <div class="dosing-section">
+        <h3><i class="fas fa-route"></i> Routes of Administration</h3>
+        <div style="display:flex;gap:10px;margin-top:10px;">
+          ${a.routes.map(r=>`<span style="background:var(--primary-gold);color:var(--primary-black);padding:8px 15px;border-radius:20px;font-weight:600;">${r}</span>`).join('')}
+        </div>
+      </div>
+      <div class="dosing-section">
+        <h3><i class="fas fa-pills"></i> Dosing Guidelines</h3>
+        <table class="dosing-table">
+          <tr><th>Population</th><th>Dose</th></tr>
+          <tr><td>Adult</td><td>${a.commonDoses.adult}</td></tr>
+          <tr><td>Pediatric</td><td>${a.commonDoses.pediatric}</td></tr>
+          <tr><td>Maximum Dose</td><td>${a.commonDoses.maxDose}</td></tr>
+        </table>
+      </div>
+      <div class="dosing-section">
+        <h3><i class="fas fa-stethoscope"></i> Clinical Indications</h3>
+        <ul style="list-style:none;padding:0;">
+          ${a.indications.map(i=>`<li style="padding:8px 0;color:var(--secondary-gold);border-bottom:1px solid rgba(212,175,55,.1);"><i class="fas fa-check-circle" style="color:var(--primary-gold);margin-right:10px;"></i>${i}</li>`).join('')}
+        </ul>
+      </div>
+      <div class="dosing-section">
+        <h3><i class="fas fa-kidney"></i> Renal Adjustment</h3>
+        <p style="color:var(--secondary-gold);padding:10px;background:rgba(212,175,55,.1);border-radius:8px;">${a.renalAdjustment}</p>
+      </div>
+      <div class="dosing-section">
+        <h3><i class="fas fa-exclamation-triangle"></i> Common Side Effects</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          ${a.sideEffects.map(s=>`<span style="background:rgba(255,152,0,.2);color:#ff9800;padding:6px 12px;border-radius:15px;font-size:.9rem;border:1px solid #ff9800;">${s}</span>`).join('')}
+        </div>
+      </div>
+      <div class="dosing-section">
+        <h3><i class="fas fa-ban"></i> Contraindications</h3>
+        <ul style="list-style:none;padding:0;">
+          ${a.contraindications.map(c=>`<li style="padding:8px 0;color:#f44336;"><i class="fas fa-times-circle" style="margin-right:10px;"></i>${c}</li>`).join('')}
+        </ul>
+      </div>
+      <div class="warning-box">
+        <h4><i class="fas fa-info-circle"></i> Special Considerations</h4>
+        <p style="color:var(--secondary-gold);margin-top:10px;">${a.specialNotes}</p>
+      </div>
+    </div>`;
+  modal.style.display='block';
+}
+/* Smooth scroll for internal anchors (if any) */
+document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
+  anchor.addEventListener('click',function(e){
+    e.preventDefault();const target=document.querySelector(this.getAttribute('href'));
+    if(target){target.scrollIntoView({behavior:'smooth',block:'start'})}
+  });
+});
+/* Appear on scroll */
+const observerOptions={threshold:.1,rootMargin:'0px 0px -50px 0px'};
+const observer=new IntersectionObserver(function(entries){
+  entries.forEach(entry=>{if(entry.isIntersecting){entry.target.style.opacity='1';entry.target.style.transform='translateY(0)'}});
+},observerOptions);
+document.addEventListener('DOMContentLoaded',function(){
+  setTimeout(()=>{document.querySelectorAll('.antibiotic-card').forEach(card=>{
+    card.style.opacity='0';card.style.transform='translateY(20px)';card.style.transition='opacity .5s ease, transform .5s ease';observer.observe(card);
+  })},100);
+});
+  </script>
+</body>
+</html>
